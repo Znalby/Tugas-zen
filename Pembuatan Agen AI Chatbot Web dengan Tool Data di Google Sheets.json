@@ -1,0 +1,158 @@
+{
+  "name": "Pembuatan Agen AI Chatbot Web dengan Tool Data di Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Zen. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d2f676cc-fe18-4ff7-90e9-c2be43835b2e",
+      "name": "When chat message received",
+      "webhookId": "1996e75e-9c5e-4b47-a3f4-50ac148f01fe"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Chatbot AI Sekolah Zen merupakan sistem layanan informasi yang dirancang untuk membantu orang tua, calon siswa, maupun masyarakat dalam memperoleh informasi seputar sekolah secara cepat dan mudah. Chatbot ini menyediakan informasi pendaftaran tahun ajaran baru yang dibuka mulai tanggal 1 Januari hingga 30 Juni, di mana proses pendaftaran dapat dilakukan secara online maupun langsung di sekolah dengan mengisi formulir serta melengkapi persyaratan seperti fotokopi akta kelahiran, kartu keluarga, rapor terakhir, dan pas foto terbaru. Setelah berkas dinyatakan lengkap, calon siswa akan mengikuti tahap seleksi berupa tes akademik dan wawancara. Adapun syarat pendaftaran meliputi data yang valid, kondisi sehat jasmani dan rohani, serta kesediaan mematuhi peraturan sekolah. Calon siswa yang dinyatakan lolos wajib melakukan daftar ulang sesuai jadwal yang ditentukan, dan jika tidak melakukannya maka dianggap mengundurkan diri. Dari segi keuangan, biaya pendaftaran sebesar Rp150.000, uang pangkal Rp3.000.000, SPP bulanan Rp500.000, serta biaya perlengkapan sekolah sekitar Rp1.000.000, dengan opsi pembayaran melalui transfer atau langsung ke sekolah serta tersedia sistem cicilan. Selain informasi pendaftaran, chatbot juga menyediakan informasi kegiatan sekolah, di mana jadwal pembelajaran berlangsung setiap Senin hingga Jumat pukul 07.00–14.00 WIB, diawali dengan doa dan absensi. Hari Senin dimulai dengan upacara bendera, diikuti pelajaran seperti Matematika, Bahasa Indonesia, dan IPA, sedangkan Selasa hingga Kamis diisi dengan mata pelajaran utama seperti Matematika, Bahasa Inggris, IPA, serta pelajaran tambahan seperti IPS, Seni Budaya, dan Pendidikan Jasmani. Hari Jumat memiliki jadwal lebih singkat hingga pukul 11.30 dengan kegiatan keagamaan dan pembinaan karakter. Selain itu, terdapat kegiatan ekstrakurikuler yang dilaksanakan pukul 14.30–16.00 WIB, meliputi futsal pada hari Senin, basket pada Selasa, pramuka pada Rabu, seni musik dan tari pada Kamis, serta klub akademik seperti English Club dan Karya Ilmiah Remaja pada Jumat. Dengan adanya chatbot ini, seluruh informasi penting sekolah dapat diakses dengan lebih efisien, praktis, dan responsif kapan saja."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "57ff1e91-a3e5-4c1a-a2b1-419f2a82be50",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "c155c92f-1207-4ef1-8154-85b4941e297c",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5tvJcLFUzHYTF69v",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "4f4dfc46-06d3-4a80-a495-118f6c3c5701",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1mz0SeqXEcGjXpn1tzmJzANHVL3_DtjOaczCwQib8JAA",
+          "mode": "list",
+          "cachedResultName": "Informasi Pendaftaran dan Kegiatan Sekolah",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mz0SeqXEcGjXpn1tzmJzANHVL3_DtjOaczCwQib8JAA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1408855306,
+          "mode": "list",
+          "cachedResultName": "Informasi Pendaftaran dan Kegiatan Sekolah",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mz0SeqXEcGjXpn1tzmJzANHVL3_DtjOaczCwQib8JAA/edit#gid=1408855306"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        208
+      ],
+      "id": "66bacb91-226c-4c11-88a2-da4afce0a8a0",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iFUMDF27UZaSNkVR",
+          "name": "Google Sheets account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a910a072-4690-4b6b-82b8-a1cc5c58df87",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4571d1f27bf3be9810c7290bd4f0da8a6c257545c6aa0dc8c075bcef4cac33da"
+  },
+  "id": "Moc6hEoVgG4AXOM9",
+  "tags": []
+}
